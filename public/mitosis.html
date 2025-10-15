@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Mitosis Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: #0f0f23;
+            color: #e0e0e0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #1a1a2e;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+            border: 1px solid #2d2d4d;
+        }
+
+        h1 {
+            text-align: center;
+            color: #64ffda;
+            margin-bottom: 30px;
+            font-size: 2.8em;
+            text-shadow: 0 0 10px rgba(100, 255, 218, 0.3);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8892b0;
+            margin-bottom: 40px;
+            font-size: 1.2em;
+        }
+
+        .interactive-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 30px;
+        }
+
+        .image-container {
+            position: relative;
+            background: #16213e;
+            border-radius: 12px;
+            padding: 20px;
+            min-height: 500px;
+            border: 2px solid #2d2d4d;
+            overflow: hidden;
+        }
+
+        #mitosis-image {
+            width: 100%;
+            height: 400px;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64ffda;
+            font-size: 1.3em;
+            border: 1px solid #2d2d4d;
+            position: relative;
+        }
+
+        .hover-area {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #b0b0b0; /* LIGHT GREY COLOR */
+            border: 2px solid #ffffff;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333333; /* Dark text for contrast */
+            font-weight: bold;
+            z-index: 10;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+        }
+
+        .hover-area:hover {
+            background: #d0d0d0; /* Lighter grey on hover */
+            transform: scale(1.2);
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.5);
+        }
+
+        .hover-tooltip {
+            position: absolute;
+            background: #0f3460;
+            color: #e0e0e0;
+            padding: 15px;
+            border-radius: 8px;
+            border: 1px solid #64ffda;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            z-index: 100;
+            max-width: 250px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+        }
+
+        .hover-area:hover .hover-tooltip {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .info-panel {
+            background: #16213e;
+            padding: 30px;
+            border-radius: 12px;
+            min-height: 500px;
+            border: 2px solid #2d2d4d;
+        }
+
+        .phase-info {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+
+        .phase-info.active {
+            display: block;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .phase-info h3 {
+            color: #64ffda;
+            margin-bottom: 20px;
+            font-size: 1.8em;
+            border-bottom: 2px solid #2d2d4d;
+            padding-bottom: 10px;
+        }
+
+        .phase-info p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #ccd6f6;
+        }
+
+        .features {
+            background: rgba(15, 52, 96, 0.5);
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #64ffda;
+        }
+
+        .features strong {
+            color: #64ffda;
+            display: block;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .features li {
+            padding: 8px 0;
+            border-bottom: 1px solid #2d2d4d;
+            color: #8892b0;
+        }
+
+        .features li:last-child {
+            border-bottom: none;
+        }
+
+        .features li:before {
+            content: "▸";
+            color: #64ffda;
+            margin-right: 10px;
+        }
+
+        .step-navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid #2d2d4d;
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            color: #64ffda;
+            border: 1px solid #64ffda;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1em;
+            font-weight: bold;
+        }
+
+        .nav-btn:hover {
+            background: rgba(100, 255, 218, 0.1);
+            box-shadow: 0 0 15px rgba(100, 255, 218, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .step-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .step-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #2d2d4d;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid #0f3460;
+        }
+
+        .step-dot.active {
+            background: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .step-dot:hover {
+            transform: scale(1.2);
+        }
+
+        .image-note {
+            text-align: center;
+            color: #8892b0;
+            font-size: 0.9em;
+            margin-top: 10px;
+            font-style: italic;
+        }
+
+        @media (max-width: 768px) {
+            .interactive-section {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .image-container {
+                min-height: 400px;
+            }
+            
+            #mitosis-image {
+                height: 300px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Interactive Mitosis Process</h1>
+        <p class="subtitle">Hover over the markers to learn about each phase of cell division</p>
+        
+        <div class="interactive-section">
+            <div class="image-container">
+                <!-- Replace this div with your actual image -->
+                <img id="mitosis-image" src="images/mitosis.png" alt="Mitosis Process">                
+                <!-- Hover Areas - NOW WITH LIGHT GREY COLOR -->
+                <!-- Button 1 - Easy to move -->
+                <div class="hover-area" style="top: 30px; left: 150px;" data-step="1">
+                    1
+                    <div class="hover-tooltip" style="top: -120px; left:150px;">
+                        <strong>Interphase</strong><br>Click for details
+                    </div>
+                </div>
+                
+                <!-- Button 2 - Easy to move -->
+                <div class="hover-area" style="top: 85px; left: 150px;" data-step="2">
+                    2
+                    <div class="hover-tooltip" style="top: -120px; right: 60px;">
+                        <strong>Prophase</strong><br>Click for details
+                    </div>
+                </div>
+                
+                <!-- Button 3 - Easy to move -->
+                <div class="hover-area" style=" top: 140px; left: 150px;" data-step="3">
+                    3
+                    <div class="hover-tooltip" style="bottom: -120px; left: 60px;">
+                        <strong>Metaphase</strong><br>Click for details
+                    </div>
+                </div>
+                
+                <!-- Button 4 - Easy to move -->
+                <div class="hover-area" style="top: 195px; left: 150px;" data-step="4">
+                    4
+                    <div class="hover-tooltip" style="bottom: -120px; right: 60px;">
+                        <strong>Anaphase</strong><br>Click for details
+                    </div>
+                </div>
+                
+                <!-- Button 5 - FIXED: No transform property -->
+                <div class="hover-area" style="top: 250px; left: 150px;" data-step="5">
+                    5
+                    <div class="hover-tooltip" style="top: -120px; left: 60px;">
+                        <strong>Telophase</strong><br>Click for details
+                    </div>
+                </div>
+            </div>
+            
+            <div class="info-panel">
+                <!-- Your existing content remains the same -->
+                <div id="step-1" class="phase-info active">
+                    <h3>Interphase</h3>
+                    <p>The preparatory phase where the cell grows and replicates its DNA in preparation for division. This is the longest phase of the cell cycle.</p>
+                    <div class="features">
+                        <strong>Key Events:</strong>
+                        <ul>
+                            <li>DNA replication and chromatin duplication</li>
+                            <li>Organelle multiplication</li>
+                            <li>Cell growth and protein synthesis</li>
+                            <li>Centrosome duplication</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="step-2" class="phase-info">
+                    <h3>Prophase</h3>
+                    <p>Chromosomes condense and become visible. The nuclear envelope begins to break down as the cell prepares for division.</p>
+                    <div class="features">
+                        <strong>Key Events:</strong>
+                        <ul>
+                            <li>Chromosome condensation</li>
+                            <li>Spindle apparatus formation</li>
+                            <li>Nuclear envelope breakdown</li>
+                            <li>Centrosome movement to poles</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="step-3" class="phase-info">
+                    <h3>Metaphase</h3>
+                    <p>Chromosomes align at the metaphase plate (cell equator), attached to spindle fibers from both poles.</p>
+                    <div class="features">
+                        <strong>Key Events:</strong>
+                        <ul>
+                            <li>Chromosome alignment at equator</li>
+                            <li>Spindle fiber attachment to kinetochores</li>
+                            <li>Formation of metaphase plate</li>
+                            <li>Spindle assembly checkpoint</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="step-4" class="phase-info">
+                    <h3>Anaphase</h3>
+                    <p>Sister chromatids separate and are pulled to opposite poles of the cell by shortening spindle fibers.</p>
+                    <div class="features">
+                        <strong>Key Events:</strong>
+                        <ul>
+                            <li>Sister chromatid separation</li>
+                            <li>Movement toward opposite poles</li>
+                            <li>Spindle fiber shortening</li>
+                            <li>Cell elongation</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div id="step-5" class="phase-info">
+                    <h3>Telophase & Cytokinesis</h3>
+                    <p>Chromosomes arrive at poles, nuclear envelopes reform, and the cytoplasm divides to form two separate cells.</p>
+                    <div class="features">
+                        <strong>Key Events:</strong>
+                        <ul>
+                            <li>Chromosome decondensation</li>
+                            <li>Nuclear envelope reformation</li>
+                            <li>Spindle apparatus breakdown</li>
+                            <li>Cytoplasmic division (cytokinesis)</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="step-navigation">
+                    <button class="nav-btn" id="prev-btn" disabled>Previous Phase</button>
+                    <button class="nav-btn" id="next-btn">Next Phase</button>
+                </div>
+                
+                <div class="step-indicators">
+                    <div class="step-dot active" data-step="1"></div>
+                    <div class="step-dot" data-step="2"></div>
+                    <div class="step-dot" data-step="3"></div>
+                    <div class="step-dot" data-step="4"></div>
+                    <div class="step-dot" data-step="5"></div>
+                </div>
+            </div>
+        </div>
+!-- Back Button -->
+        <div class="back-button-container">
+            <a href="index.html" class="back-btn">← Back to Home</a>
+        </div>
+    </div>
+
+    <script>
+        let currentStep = 1;
+        const totalSteps = 5;
+
+        // Get all elements
+        const hoverAreas = document.querySelectorAll('.hover-area');
+        const stepDots = document.querySelectorAll('.step-dot');
+        const phaseInfos = document.querySelectorAll('.phase-info');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+
+        // Function to update display
+        function updateDisplay(step) {
+            // Update info panels
+            phaseInfos.forEach(info => {
+                info.classList.remove('active');
+                if (info.id === `step-${step}`) {
+                    info.classList.add('active');
+                }
+            });
+
+            // Update step dots
+            stepDots.forEach((dot, index) => {
+                dot.classList.toggle('active', index + 1 === step);
+            });
+
+            // Update navigation buttons
+            prevBtn.disabled = step === 1;
+            nextBtn.disabled = step === totalSteps;
+
+            currentStep = step;
+        }
+
+        // Add event listeners to hover areas
+        hoverAreas.forEach(area => {
+            area.addEventListener('click', () => {
+                const step = parseInt(area.getAttribute('data-step'));
+                updateDisplay(step);
+            });
+        });
+
+        // Add event listeners to dots
+        stepDots.forEach(dot => {
+            dot.addEventListener('click', () => {
+                const step = parseInt(dot.getAttribute('data-step'));
+                updateDisplay(step);
+            });
+        });
+
+        // Navigation buttons
+        prevBtn.addEventListener('click', () => {
+            if (currentStep > 1) {
+                updateDisplay(currentStep - 1);
+            }
+        });
+
+        nextBtn.addEventListener('click', () => {
+            if (currentStep < totalSteps) {
+                updateDisplay(currentStep + 1);
+            }
+        });
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft' && currentStep > 1) {
+                updateDisplay(currentStep - 1);
+            } else if (e.key === 'ArrowRight' && currentStep < totalSteps) {
+                updateDisplay(currentStep + 1);
+            }
+        });
+    </script>
+</body>
+</html>

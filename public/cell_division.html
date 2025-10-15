@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cell Division Process</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #0c0c1d 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(26, 26, 46, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(100, 255, 218, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(100, 255, 218, 0.1) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        h1 {
+            text-align: center;
+            color: #64ffda;
+            margin-bottom: 15px;
+            font-size: 3.5em;
+            text-shadow: 0 0 20px rgba(100, 255, 218, 0.5);
+            letter-spacing: 1px;
+            position: relative;
+            padding-bottom: 20px;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #8892b0;
+            margin-bottom: 60px;
+            font-size: 1.4em;
+            letter-spacing: 0.5px;
+            font-weight: 300;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content-section {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 60px;
+        }
+
+        .video-container {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+            z-index: 1;
+        }
+
+        .video-container:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(-8px);
+        }
+
+        /* Video Player Styles */
+        .video-player {
+            width: 100%;
+            height: 450px;
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #64ffda;
+            position: relative;
+            overflow: hidden;
+            box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+            z-index: 2;
+        }
+
+        .video-player::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(100, 255, 218, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(100, 255, 218, 0.15) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .video-placeholder {
+            text-align: center;
+            padding: 20px;
+            z-index: 2;
+            position: relative;
+        }
+
+        .video-placeholder .icon {
+            font-size: 5em;
+            margin-bottom: 25px;
+            display: block;
+            text-shadow: 0 0 15px rgba(100, 255, 218, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        /* Horizontal Types Section */
+        .horizontal-types-section {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .horizontal-types-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .horizontal-types-section h3 {
+            color: #64ffda;
+            margin-bottom: 30px;
+            font-size: 2em;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            padding-bottom: 15px;
+        }
+
+        .horizontal-types-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .types-horizontal-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .type-horizontal-card {
+            background: rgba(15, 52, 96, 0.4);
+            padding: 35px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(100, 255, 218, 0.2);
+        }
+
+        .type-horizontal-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, #64ffda, #0f3460);
+        }
+
+        .type-horizontal-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .type-horizontal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+            border-color: rgba(100, 255, 218, 0.4);
+        }
+
+        .type-horizontal-card h4 {
+            color: #64ffda;
+            margin-bottom: 20px;
+            font-size: 1.6em;
+            position: relative;
+            display: inline-block;
+            z-index: 2;
+        }
+
+        .type-horizontal-card h4::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background: #64ffda;
+        }
+
+        .type-horizontal-card p {
+            margin-bottom: 25px;
+            z-index: 2;
+            position: relative;
+            font-size: 1.1em;
+            line-height: 1.7;
+            color: #ccd6f6;
+        }
+
+        .horizontal-features {
+            background: rgba(15, 52, 96, 0.5);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border-left: 4px solid #64ffda;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 2;
+        }
+
+        .horizontal-features:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .horizontal-features strong {
+            color: #64ffda;
+            display: block;
+            margin-bottom: 12px;
+            font-size: 1.1em;
+            letter-spacing: 0.5px;
+        }
+
+        .horizontal-features ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .horizontal-features li {
+            padding: 8px 0;
+            color: #8892b0;
+            font-size: 1em;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .horizontal-features li:hover {
+            color: #ccd6f6;
+            transform: translateX(5px);
+        }
+
+        .horizontal-features li:before {
+            content: "▸";
+            color: #64ffda;
+            margin-right: 10px;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .info-panel {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .info-panel:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .info-section {
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .info-section::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.3), transparent);
+        }
+
+        .info-section:last-child::after {
+            display: none;
+        }
+
+        .info-section h3 {
+            color: #64ffda;
+            margin-bottom: 25px;
+            font-size: 1.8em;
+            padding-bottom: 12px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .info-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 60px;
+            height: 3px;
+            background: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .info-section p {
+            margin-bottom: 20px;
+            font-size: 1.1em;
+            line-height: 1.8;
+            color: #ccd6f6;
+            text-align: justify;
+        }
+
+        .features {
+            background: rgba(15, 52, 96, 0.5);
+            padding: 25px;
+            border-radius: 12px;
+            margin: 25px 0;
+            border-left: 5px solid #64ffda;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .features::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .features:hover {
+            transform: translateX(8px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+        }
+
+        .features strong {
+            color: #64ffda;
+            display: block;
+            margin-bottom: 15px;
+            font-size: 1.2em;
+            letter-spacing: 0.5px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features ul {
+            list-style: none;
+            padding-left: 0;
+            position: relative;
+            z-index: 2;
+        }
+
+        .features li {
+            padding: 10px 0;
+            color: #8892b0;
+            font-size: 1em;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .features li:hover {
+            color: #ccd6f6;
+            transform: translateX(8px);
+        }
+
+        .features li:before {
+            content: "▸";
+            color: #64ffda;
+            margin-right: 12px;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        /* Additional Content Sections */
+        .additional-content {
+            margin-top: 60px;
+        }
+
+        .full-width-section {
+            background: linear-gradient(145deg, #16213e, #0f3460);
+            padding: 40px;
+            border-radius: 20px;
+            margin-bottom: 50px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .full-width-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .full-width-section:hover {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            transform: translateY(-5px);
+        }
+
+        .full-width-section h3 {
+            color: #64ffda;
+            margin-bottom: 30px;
+            font-size: 2em;
+            padding-bottom: 15px;
+            position: relative;
+            display: inline-block;
+            z-index: 2;
+        }
+
+        .full-width-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100px;
+            height: 3px;
+            background: #64ffda;
+            box-shadow: 0 0 10px rgba(100, 255, 218, 0.5);
+        }
+
+        .cell-processes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .process-card {
+            background: rgba(15, 52, 96, 0.4);
+            padding: 30px;
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .process-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #64ffda, #0f3460);
+        }
+
+        .process-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(100, 255, 218, 0.05), transparent);
+        }
+
+        .process-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
+        }
+
+        .process-card h4 {
+            color: #64ffda;
+            margin-bottom: 20px;
+            font-size: 1.4em;
+            z-index: 2;
+            position: relative;
+        }
+
+        .process-card p {
+            color: #ccd6f6;
+            line-height: 1.7;
+            z-index: 2;
+            position: relative;
+        }
+
+        /* Back Button Styles */
+        .back-button-container {
+            text-align: center;
+            margin-top: 60px;
+            padding-top: 40px;
+            position: relative;
+        }
+
+        .back-button-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #64ffda, transparent);
+        }
+
+        .back-btn {
+            background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 100%);
+            color: #64ffda;
+            border: 2px solid rgba(100, 255, 218, 0.3);
+            padding: 18px 40px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            font-size: 1.1em;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            letter-spacing: 0.5px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .back-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(100, 255, 218, 0.2), transparent);
+            transition: all 0.6s ease;
+        }
+
+        .back-btn:hover {
+            background: rgba(100, 255, 218, 0.1);
+            box-shadow: 0 0 30px rgba(100, 255, 218, 0.6);
+            transform: translateY(-5px);
+            border-color: rgba(100, 255, 218, 0.6);
+        }
+
+        .back-btn:hover::before {
+            left: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .content-section {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .video-player {
+                height: 350px;
+            }
+            
+            .types-horizontal-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .cell-processes-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            h1 {
+                font-size: 2.5em;
+            }
+            
+            .info-panel, .full-width-section, .horizontal-types-section {
+                padding: 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Cell Division Process</h1>
+        <p class="subtitle">Understanding Mitosis and Meiosis - The Fundamental Processes of Life</p>
+        
+        <div class="content-section">
+            <div class="video-container">
+                <!-- Video Player -->
+                <video class="video-player" autoplay loop muted>
+                    <source src="videos/videoplayback (2).mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+            
+            <div class="info-panel">
+                <!-- Cell Division Information -->
+                <div class="info-section">
+                    <h3>What is Cell Division?</h3>
+                    <p>Cell division is the process by which a parent cell divides into two or more daughter cells. It is essential for growth, repair, and reproduction in living organisms. This fundamental biological process ensures the continuity of life and allows for the development and maintenance of complex organisms.</p>
+                    
+                    <div class="features">
+                        <strong>Key Importance:</strong>
+                        <ul>
+                            <li>Growth and development of organisms</li>
+                            <li>Tissue repair and regeneration</li>
+                            <li>Reproduction in single-celled organisms</li>
+                            <li>Genetic continuity between generations</li>
+                            <li>Maintenance of cellular function</li>
+                            <li>Immune system function and response</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <h3>Cell Cycle Overview</h3>
+                    <p>The cell cycle consists of interphase (preparation) and mitotic phase (division). Understanding this cycle is crucial for comprehending how cells grow and divide. The cell cycle is a highly regulated process that ensures proper cell division and genetic integrity.</p>
+                    
+                    <div class="features">
+                        <strong>Main Stages:</strong>
+                        <ul>
+                            <li><strong>Interphase:</strong> Cell growth and DNA replication (G1, S, G2 phases) - The cell prepares for division by growing and duplicating its DNA</li>
+                            <li><strong>Mitosis:</strong> Nuclear division (Prophase, Metaphase, Anaphase, Telophase) - The nucleus divides into two identical nuclei</li>
+                            <li><strong>Cytokinesis:</strong> Cytoplasmic division forming two cells - The cell cytoplasm divides, creating two separate daughter cells</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Horizontal Types Section -->
+        <div class="horizontal-types-section">
+            <h3>Types of Cell Division</h3>
+            <div class="types-horizontal-grid">
+                <div class="type-horizontal-card">
+                    <h4>Mitosis</h4>
+                    <p>Produces two identical daughter cells for growth and repair. Maintains chromosome number. This process ensures that each new cell receives an exact copy of the genetic material from the parent cell.</p>
+                    <div class="horizontal-features">
+                        <strong>Purpose:</strong>
+                        <ul>
+                            <li>Growth and development</li>
+                            <li>Tissue repair and regeneration</li>
+                            <li>Asexual reproduction</li>
+                            <li>Replacement of old or damaged cells</li>
+                        </ul>
+                    </div>
+                    <div class="horizontal-features">
+                        <strong>Key Characteristics:</strong>
+                        <ul>
+                            <li>One division cycle</li>
+                            <li>Produces 2 daughter cells</li>
+                            <li>Daughter cells are diploid (2n)</li>
+                            <li>Genetically identical to parent</li>
+                            <li>No crossing over occurs</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="type-horizontal-card">
+                    <h4>Meiosis</h4>
+                    <p>Produces four genetically unique gametes for sexual reproduction. Reduces chromosome number by half. This specialized form of cell division introduces genetic variation through crossing over and independent assortment.</p>
+                    <div class="horizontal-features">
+                        <strong>Purpose:</strong>
+                        <ul>
+                            <li>Gamete formation (sperm and egg cells)</li>
+                            <li>Genetic diversity through recombination</li>
+                            <li>Sexual reproduction</li>
+                            <li>Maintenance of chromosome number across generations</li>
+                        </ul>
+                    </div>
+                    <div class="horizontal-features">
+                        <strong>Key Characteristics:</strong>
+                        <ul>
+                            <li>Two division cycles</li>
+                            <li>Produces 4 daughter cells</li>
+                            <li>Daughter cells are haploid (n)</li>
+                            <li>Genetically unique</li>
+                            <li>Crossing over occurs</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Content Sections -->
+        <div class="additional-content">
+            <div class="full-width-section">
+                <h3>Key Cellular Processes in Division</h3>
+                <div class="cell-processes-grid">
+                    <div class="process-card">
+                        <h4>DNA Replication</h4>
+                        <p>During the S phase of interphase, the cell duplicates its entire DNA content. This ensures that each daughter cell receives a complete set of genetic information. The process involves unwinding the DNA double helix and synthesizing new complementary strands.</p>
+                    </div>
+                    <div class="process-card">
+                        <h4>Chromosome Segregation</h4>
+                        <p>In mitosis, chromosomes are carefully separated and distributed to opposite poles of the cell. The spindle apparatus, composed of microtubules, attaches to centromeres and pulls sister chromatids apart with precision.</p>
+                    </div>
+                    <div class="process-card">
+                        <h4>Cytokinesis</h4>
+                        <p>The final step of cell division where the cytoplasm divides. In animal cells, a cleavage furrow forms, while plant cells develop a cell plate. This process ensures proper distribution of organelles and cellular components.</p>
+                    </div>
+                    <div class="process-card">
+                        <h4>Cell Cycle Regulation</h4>
+                        <p>Controlled by cyclins and cyclin-dependent kinases (CDKs) that ensure the cell only divides when conditions are favorable. Checkpoints at G1, G2, and M phases prevent errors in DNA replication and chromosome segregation.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="full-width-section">
+                <h3>Regulation & Importance</h3>
+                <p>Cell division is tightly regulated by checkpoints and control mechanisms. Disruption can lead to diseases like cancer. Proper regulation ensures that cells divide only when appropriate and that genetic material is accurately replicated and distributed.</p>
+                
+                <div class="features">
+                    <strong>Regulatory Checkpoints:</strong>
+                    <ul>
+                        <li><strong>G1 Checkpoint:</strong> Evaluates cell size, nutrient availability, DNA integrity, and growth factors before committing to division</li>
+                        <li><strong>G2 Checkpoint:</strong> Verifies that DNA replication is complete and error-free before entering mitosis</li>
+                        <li><strong>M Checkpoint:</strong> Ensures all chromosomes are properly attached to spindle fibers before anaphase begins</li>
+                    </ul>
+                </div>
+
+                <div class="features">
+                    <strong>Clinical Significance:</strong>
+                    <ul>
+                        <li>Cancer results from uncontrolled cell division due to mutations in regulatory genes</li>
+                        <li>Understanding cell division helps develop targeted cancer therapies</li>
+                        <li>Stem cell research relies on controlled cell division for tissue regeneration</li>
+                        <li>Developmental disorders can arise from errors in cell division during embryogenesis</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back Button -->
+        <div class="back-button-container">
+            <a href="index.html" class="back-btn">← Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>

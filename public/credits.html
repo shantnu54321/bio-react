@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Credits | Cell Division Team</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2a9d8f;
+            --primary-dark: #1d7870;
+            --secondary: #264653;
+            --accent: #e9c46a;
+            --light: #f8f9fa;
+            --dark: #212529;
+            --success: #2a9d8f;
+            --info: #4cc9f0;
+            --warning: #f4a261;
+            --danger: #e76f51;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+            --radius: 8px;
+            --radius-lg: 16px;
+        }
+
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background: linear-gradient(135deg, var(--secondary) 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+        }
+
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            color: white;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        p {
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            color: var(--secondary);
+            border: none;
+            border-radius: var(--radius);
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .btn:hover {
+            background: #f2b94a;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Navigation Bar */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow);
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            font-weight: 700;
+            font-size: 1.5rem;
+            color: var(--primary);
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+            font-size: 1.8rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            font-weight: 600;
+            padding: 0.5rem 0;
+            transition: var(--transition);
+            color: var(--secondary);
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Header Section */
+        .credits-header {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: white;
+        }
+
+        .credits-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            to {
+                text-shadow: 0 0 20px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 255, 255, 0.6);
+            }
+        }
+
+        .credits-header p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        /* Credits Section */
+        .credits-section {
+            padding: 4rem 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .credits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+        }
+
+        .credit-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+            height: 300px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .credit-card:hover {
+            transform: translateY(-10px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .credit-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .credit-card:hover .credit-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .credit-card-front, .credit-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+        }
+
+        .credit-card-front {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .credit-card-back {
+            background: rgba(255, 255, 255, 0.95);
+            transform: rotateY(180deg);
+            color: var(--dark);
+            text-align: center;
+        }
+
+        .avatar {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: var(--accent);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--secondary);
+        }
+
+        .student-id {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.2);
+            padding: 0.3rem 0.8rem;
+            border-radius: var(--radius);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            color: white;
+        }
+
+        .credit-card-back .student-id {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .role {
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .credit-card-back .role {
+            color: var(--primary);
+        }
+
+        /* Back to Main Site Button */
+        .back-button-container {
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 1rem 0;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent);
+        }
+
+        /* Back to Top Button */
+        .scroll-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 99;
+            box-shadow: var(--shadow);
+        }
+
+        .scroll-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .scroll-top:hover {
+            background: var(--primary-dark);
+            transform: translateY(-5px);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .credits-header h1 {
+                font-size: 2.2rem;
+            }
+
+            .credits-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .credits-header {
+                padding: 3rem 1rem;
+            }
+
+            .credits-header h1 {
+                font-size: 2rem;
+            }
+
+            .credit-card {
+                height: 250px;
+            }
+
+            .avatar {
+                width: 80px;
+                height: 80px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <i class="fas fa-dna"></i>
+                CellDivision
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="index.html#topics">Topics</a></li>
+                <li><a href="#" class="active">Credits</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="credits-header">
+        <div class="container">
+            <h1>Project Credits</h1>
+            <p>Meet the talented team behind the Cell Division educational project. Our collaborative effort brings you this comprehensive learning experience.</p>
+            <a href="#team" class="btn">Meet the Team</a>
+        </div>
+    </header>
+
+    <!-- Team Section -->
+    <section class="credits-section" id="team">
+        <div class="container">
+            <div class="section-title">
+                <h2>Project Team</h2>
+                <p>Dedicated students working together to create educational content</p>
+            </div>
+            
+            <div class="credits-grid">
+                <!-- Team Member 1 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Raiyan Kamal</h3>
+                            <p class="role">Lead Developer</p>
+                            <p class="student-id">RA2511003011690</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Raiyan Kamal</h3>
+                            <p>Lead developer and project coordinator. Responsible for website architecture and implementation.</p>
+                            <p class="student-id">RA2511003011690</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Shantanu</h3>
+                            <p class="role">Content Researcher</p>
+                            <p class="student-id">RA2511003011689</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Shantanu</h3>
+                            <p>Researched and compiled accurate biological information about cell division processes.</p>
+                            <p class="student-id">RA2511003011689</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Subhranil Maiti</h3>
+                            <p class="role">UI/UX Designer</p>
+                            <p class="student-id">RA2511003011703</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Subhranil Maiti</h3>
+                            <p>Designed user interface and user experience for optimal learning engagement.</p>
+                            <p class="student-id">RA2511003011703</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 4 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Sankalp Mishra</h3>
+                            <p class="role">Content Writer</p>
+                            <p class="student-id">RA2511003011678</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Sankalp Mishra</h3>
+                            <p>Created educational content and explanations for complex biological concepts.</p>
+                            <p class="student-id">RA2511003011678</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 5 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Amav Pandit</h3>
+                            <p class="role">Quality Assurance</p>
+                            <p class="student-id">RA2511003011684</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Amav Pandit</h3>
+                            <p>Tested functionality and ensured content accuracy across all sections.</p>
+                            <p class="student-id">RA2511003011684</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 6 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Suyash Rusia</h3>
+                            <p class="role">Animation Developer</p>
+                            <p class="student-id">RA2511003011693</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Suyash Rusia</h3>
+                            <p>Developed interactive animations to demonstrate cell division processes.</p>
+                            <p class="student-id">RA2511003011693</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 7 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Snehil Kumar Tiwari</h3>
+                            <p class="role">Research Assistant</p>
+                            <p class="student-id">RA2511003011679</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Snehil Kumar Tiwari</h3>
+                            <p>Assisted in research and verification of scientific content and references.</p>
+                            <p class="student-id">RA2511003011679</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 8 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Diyyansh Rai</h3>
+                            <p class="role">Documentation</p>
+                            <p class="student-id">RA2511003011744</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Diyyansh Rai</h3>
+                            <p>Managed project documentation and organized team resources.</p>
+                            <p class="student-id">RA2511003011744</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 9 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Aryan Kumar Gupta</h3>
+                            <p class="role">Content Editor</p>
+                            <p class="student-id">RA2511003011674</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Aryan Kumar Gupta</h3>
+                            <p>Reviewed and edited all educational content for clarity and accuracy.</p>
+                            <p class="student-id">RA2511003011674</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Team Member 10 -->
+                <div class="credit-card">
+                    <div class="credit-card-inner">
+                        <div class="credit-card-front">
+                            <div class="avatar">
+                                <i class="fas fa-user"></i>
+                            </div>
+                            <h3>Vignesh VU</h3>
+                            <p class="role">Technical Support</p>
+                            <p class="student-id">RA2511003011673</p>
+                        </div>
+                        <div class="credit-card-back">
+                            <h3>Vignesh VU</h3>
+                            <p>Provided technical support and troubleshooting during development.</p>
+                            <p class="student-id">RA2511003011673</p>
+                        </div>
+                    </div>
+                </div>              
+            </div>
+
+            <!-- Back to Main Site Button -->
+            <div class="back-button-container">
+                <a href="index.html" class="btn">Back to Main Site</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Cell Division Educational Project. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="index.html#topics">Topics</a>
+                <a href="#">Credits</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <div class="scroll-top" id="scrollTop">
+        <i class="fas fa-arrow-up"></i>
+    </div>
+
+    <script>
+        // DOM Elements
+        const scrollTopBtn = document.getElementById('scrollTop');
+
+        // Scroll to Top Button
+        function toggleScrollTopButton() {
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        }
+
+        scrollTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Initialize
+        window.addEventListener('load', () => {
+            toggleScrollTopButton();
+        });
+
+        // Event Listeners
+        window.addEventListener('scroll', () => {
+            toggleScrollTopButton();
+        });
+
+        // Add subtle animation to cards on load
+        document.addEventListener('DOMContentLoaded', () => {
+            const cards = document.querySelectorAll('.credit-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
